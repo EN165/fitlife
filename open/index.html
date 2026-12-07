@@ -1,0 +1,11 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mở app</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px 16px}a{display:block;margin:16px auto;max-width:320px;padding:16px;border-radius:12px;background:#10966e;color:#fff;text-decoration:none;font-size:18px}</style></head>
+<body><h2 id=t>Đang mở app…</h2><p>Nếu app không tự mở, bấm nút bên dưới.</p>
+<a id=b href="#">Mở app</a><a href="#" onclick="history.back();return false" style="background:#888">Quay lại</a>
+<script>
+var app=(new URLSearchParams(location.search)).get('app')||'tiktok';
+var M={tiktok:['TikTok','snssdk1233://'],fb:['Facebook','fb://']};
+var m=M[app]||M.tiktok;document.getElementById('t').textContent='Đang mở '+m[0]+'…';
+var b=document.getElementById('b');b.href=m[1];b.textContent='Mở '+m[0];
+setTimeout(function(){location.href=m[1]},150);
+</script></body></html>
